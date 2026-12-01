@@ -22,7 +22,11 @@ CARGOTMP = $(CURDIR)/.cargo_tmp
 # environment variable MDRB_STUB is "true", a stand-in without any routines is
 # built from stub/stub.c, so that the package installs and loads (see R/zzz.R).
 USE_STUB = case "$${MDRB_STUB:-$$($(CC) -dumpmachine)}" in wasm32*|true) true;; *) false;; esac
+# R CMD check expects the versions of cargo and rustc in the install log of a
+# package with Rust sources, so they are reported here too, if available.
 BUILD_STUB = echo "Building mdrb without its Rust library" && \
+	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
+	(cargo --version && rustc --version || true) && \
 	mkdir -p $(LIBDIR) && \
 	$(CC) $(ALL_CPPFLAGS) $(ALL_CFLAGS) -c stub/stub.c -o $(LIBDIR)/stub.o && \
 	$(AR) rcs $(STATLIB) $(LIBDIR)/stub.o
