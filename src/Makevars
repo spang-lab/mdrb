@@ -18,7 +18,17 @@ $(SHLIB): $(STATLIB)
 
 CARGOTMP = $(CURDIR)/.cargo_tmp
 
+# The Rust library cannot be built for WebAssembly. There, or if the
+# environment variable MDRB_STUB is "true", a stand-in without any routines is
+# built from stub/stub.c, so that the package installs and loads (see R/zzz.R).
+USE_STUB = case "$${MDRB_STUB:-$$($(CC) -dumpmachine)}" in wasm32*|true) true;; *) false;; esac
+BUILD_STUB = echo "Building mdrb without its Rust library" && \
+	mkdir -p $(LIBDIR) && \
+	$(CC) $(ALL_CPPFLAGS) $(ALL_CFLAGS) -c stub/stub.c -o $(LIBDIR)/stub.o && \
+	$(AR) rcs $(STATLIB) $(LIBDIR)/stub.o
+
 $(STATLIB):
+	if $(USE_STUB); then $(BUILD_STUB); else \
 	export CARGO_HOME=$(CARGOTMP) && \
 	export PATH="$(PATH):$(HOME)/.cargo/bin" && \
 	cargo --version && \
@@ -28,7 +38,8 @@ $(STATLIB):
 	test -d vendor || tar -xJf vendor.tar.xz && \
 	mkdir -p .cargo && \
 	cp config.toml .cargo && \
-	cargo build --lib --release -j 2 --offline
+	cargo build --lib --release -j 2 --offline; \
+	fi
 
 C_clean:
 	rm -Rf $(SHLIB) $(STATLIB) $(OBJECTS)

@@ -11,7 +11,7 @@ jobs:
 
     runs-on: ${{ matrix.config.os }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }}${{ matrix.config.stub && ', stub' || '' }})
 
     strategy:
       fail-fast: false
@@ -22,11 +22,15 @@ jobs:
           - {os: ubuntu-latest,  r: 'oldrel'}
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
+          # Builds without the Rust library, as on Windows arm64 and WebAssembly
+          - {os: ubuntu-latest,  r: 'release', stub: 'true'}
+          - {os: windows-latest, r: 'release', stub: 'true'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
       RUN_SLOW_TESTS: "TRUE"
+      MDRB_STUB: ${{ matrix.config.stub }}
 
     steps:
 
