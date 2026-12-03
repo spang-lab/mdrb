@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">mdrb</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.9</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,6 +32,10 @@
       <small>Source: <a href="https://github.com/spang-lab/mdrb/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.0.9" id="mdrb-009">mdrb 0.0.9<a class="anchor" aria-label="anchor" href="#mdrb-009"></a></h2>
+<ul><li>The documentation now refers to <code>metabodeconplus</code>, the successor of the archived <code>metabodecon</code> package. The examples in <code>README.md</code> and <code>CONTRIBUTE.md</code> were updated and run against it.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.8" id="mdrb-008">mdrb 0.0.8<a class="anchor" aria-label="anchor" href="#mdrb-008"></a></h2>
 <ul><li><p>Updated the Rust bindings from <code>extendr-api</code> 0.7.1 to 0.9.0, which no longer calls the non-API entry points of R (<code>BODY</code>, <code>CLOENV</code>, <code>DATAPTR</code>, <code>ENCLOS</code>, <code>FORMALS</code>, <code>R_NamespaceRegistry</code>, <code>Rf_findVarInFrame</code>) that <code>R CMD check</code> warns about. The deconvolution code and the R interface are unchanged, and all results are identical to the previous version.</p></li>

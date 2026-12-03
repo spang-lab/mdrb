@@ -1,5 +1,11 @@
 # Changelog
 
+## mdrb 0.0.9
+
+- The documentation now refers to `metabodeconplus`, the successor of
+  the archived `metabodecon` package. The examples in `README.md` and
+  `CONTRIBUTE.md` were updated and run against it.
+
 ## mdrb 0.0.8
 
 - Updated the Rust bindings from `extendr-api` 0.7.1 to 0.9.0, which no

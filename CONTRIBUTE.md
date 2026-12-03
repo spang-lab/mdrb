@@ -136,9 +136,9 @@ devtools::submit_cran()
 ``` r
 
 # Read the spectra
-spectra_path <- metabodecon::metabodecon_file("bruker/urine")
-metabodecon_spectra <- metabodecon::read_spectra(spectra_path, "bruker", 10, 10)
-mdrb_spectra <- lapply(metabodecon_spectra, function(s) Spectrum$new(s$cs, s$si, c(-2.2, 11.8)))
+spectra_path <- metabodeconplus::metabodeconplus_file("bruker/urine")
+spectra <- metabodeconplus::read_spectra(spectra_path, "bruker", 10, 10)
+mdrb_spectra <- lapply(spectra, function(s) Spectrum$new(s$cs, s$si, c(-2.2, 11.8)))
 
 # Configure the Deconvoluter
 deconvoluter <- Deconvoluter$new()
@@ -165,13 +165,13 @@ bin_deconvolution <- Deconvolution$read_bin("deconvolution.bin")
 lorentzians <- lapply(deconvolutions, function(d) d$lorentzians())
 
 # Compute the superposition of the Lorentzians for the first spectrum
-superposition_internal <- deconvolutions[[1]]$par_superposition_vec(spectra[[1]]$chemical_shifts())
+superposition_internal <- deconvolutions[[1]]$par_superposition_vec(mdrb_spectra[[1]]$chemical_shifts())
 
 # Alternative method
 A <- lorentzians[[1]]$A
 lambda <- lorentzians[[1]]$lambda
 x0 <- lorentzians[[1]]$x0
-superposition_parameters <- Lorentzian$par_superposition_vec(spectra[[1]]$chemical_shifts(), A, lambda, x0)
+superposition_parameters <- Lorentzian$par_superposition_vec(mdrb_spectra[[1]]$chemical_shifts(), A, lambda, x0)
 ```
 
 ## How does R compile Rust during package installation?
