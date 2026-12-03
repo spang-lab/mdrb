@@ -13,20 +13,20 @@
 #   Rscript tests/manual/grid_compare_failing_spectrum.R
 #
 # This script is self-contained: it pulls the AKI dataset via
-# metabodecon's example-data helpers and uses the package's default
+# metabodeconplus's example-data helpers and uses the package's default
 # 60-cell grid (nfit=10 x smit=1:3 x smws=c(3,5,7,9) x delta=(1:5)*1.6).
 suppressPackageStartupMessages({
-    library(metabodecon)
+    library(metabodeconplus)
     library(mdrb)
 })
 
 target <- "AKI_8_24_18_110722"
 cat(sprintf("mdrb        = %s\n", as.character(packageVersion("mdrb"))))
-cat(sprintf("metabodecon = %s\n", as.character(packageVersion("metabodecon"))))
+cat(sprintf("metabodeconplus = %s\n", as.character(packageVersion("metabodeconplus"))))
 cat(sprintf("target      = %s\n\n", target))
 
 # Load AKI, pick the failing spectrum.
-aki <- metabodecon:::read_aki_data()
+aki <- metabodeconplus:::read_aki_data()
 stopifnot(target %in% names(aki$spectra))
 s <- aki$spectra[[target]]
 
@@ -34,7 +34,7 @@ run_one <- function(use_rust) {
     label <- if (use_rust) "rust" else "R"
     cat(sprintf("[%s] grid_deconvolute_spectrum (60 cells)...\n", label))
     t0 <- Sys.time()
-    enriched <- metabodecon:::grid_deconvolute_spectrum(x=s, use_rust=use_rust, verbose=FALSE)
+    enriched <- metabodeconplus:::grid_deconvolute_spectrum(x=s, use_rust=use_rust, verbose=FALSE)
     dt <- as.numeric(difftime(Sys.time(), t0, units = "secs"))
     cat(sprintf("[%s] runtime: %.2fs\n", label, dt))
     list(deg = enriched$deg, runtime = dt)

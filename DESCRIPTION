@@ -1,6 +1,6 @@
 Package: mdrb
 Title: Metabodecon Rust Backend
-Version: 0.0.8
+Version: 0.0.9
 Authors@R: c(
     person(given = "Tobias",
            family = "Schmidt",
@@ -16,15 +16,14 @@ Authors@R: c(
            email = "wolfram.gronwald@klinik.uni-regensburg.de")
     )
 Description: Provides a high-performance Rust backend for the
-    'metabodecon' package
-    (<https://github.com/spang-lab/metabodecon>), enabling
+    'metabodeconplus' package
+    (<https://github.com/spang-lab/metabodeconplus>), enabling
     efficient deconvolution, alignment, and post-processing of
     1-dimensional (1D) nuclear magnetic resonance (NMR) spectra.
     The package wraps optimized Rust functions to improve
     performance and scalability for large datasets. The
-    recommended way to use *mdrb* is by installing *metabodecon*
-    and setting the backend argument to "rust" when calling its
-    functions. The Rust part of the package is based on the
+    recommended way to use *mdrb* is by installing *metabodeconplus*
+    and setting 'use_rust = TRUE' when calling its functions. The Rust part of the package is based on the
     'metabodecon-rust' crate
     (<https://github.com/SombkeMaximilian/metabodecon-rust>).
 License: GPL (>= 3)
