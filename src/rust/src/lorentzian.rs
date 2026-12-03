@@ -1,6 +1,7 @@
 use extendr_api::prelude::*;
 use metabodecon::deconvolution;
 
+#[extendr]
 #[derive(Copy, Clone, Debug)]
 pub(crate) struct Lorentzian {
     inner: deconvolution::Lorentzian,

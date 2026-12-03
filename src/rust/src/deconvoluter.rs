@@ -1,11 +1,13 @@
 use crate::deconvolution::Deconvolution;
 use crate::spectrum::Spectrum;
 use extendr_api::prelude::*;
+use extendr_api::Result;
 use metabodecon::deconvolution;
 use std::collections::HashMap;
 use rayon::{ThreadPool, ThreadPoolBuilder};
 use std::sync::Arc;
 
+#[extendr]
 #[derive(Clone, Debug, Default)]
 pub(crate) struct Deconvoluter {
     inner: deconvolution::Deconvoluter,
@@ -30,7 +32,7 @@ impl Deconvoluter {
                 result.insert("iterations", iterations.into());
                 result.insert("window_size", window_size.into());
 
-                List::from_hashmap(result)
+                List::try_from(result)
             }
             _ => {
                 throw_r_error(format!(
@@ -52,7 +54,7 @@ impl Deconvoluter {
                 result.insert("scoring_method", scoring_method.to_string().into());
                 result.insert("threshold", threshold.into());
 
-                List::from_hashmap(result)
+                List::try_from(result)
             }
             _ => {
                 throw_r_error(format!(
@@ -70,7 +72,7 @@ impl Deconvoluter {
                 result.insert("method", "Analytical Fitter".into());
                 result.insert("iterations", iterations.into());
 
-                List::from_hashmap(result)
+                List::try_from(result)
             }
             _ => {
                 throw_r_error(format!(
@@ -90,7 +92,7 @@ impl Deconvoluter {
                     result.insert("start", start.into());
                     result.insert("end", end.into());
 
-                    List::from_hashmap(result).into()
+                    List::try_from(result).into()
                 })
                 .collect();
 

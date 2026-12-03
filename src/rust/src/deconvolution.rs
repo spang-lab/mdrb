@@ -1,7 +1,9 @@
 use extendr_api::prelude::*;
+use extendr_api::Result;
 use metabodecon::deconvolution;
 use std::collections::HashMap;
 
+#[extendr]
 #[derive(Clone, Debug)]
 pub(crate) struct Deconvolution {
     inner: deconvolution::Deconvolution,
@@ -37,7 +39,7 @@ impl Deconvolution {
         result.insert("lambda", hw.into());
         result.insert("x0", maxp.into());
 
-        List::from_hashmap(result)
+        List::try_from(result)
     }
 
     pub(crate) fn mse(&self) -> f64 {

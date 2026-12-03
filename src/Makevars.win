@@ -16,16 +16,26 @@
 #    https://github.com/r-windows/rtools-packages/blob/2407b23f1e0925bbb20a4162c963600105236318/mingw-w64-gcc/PKGBUILD#L313-L316
 #
 # 4. CARGO_LINKER is provided in Makevars.ucrt for R >= 4.2
+#
+# 5. Since Rust 1.100, the standard library needs `WaitOnAddress`,
+#    `WakeByAddressSingle` and `WakeByAddressAll` at link time. They are
+#    provided by `-lsynchronization`, as in the current rextendr template.
 
 TARGET = $(subst 64,x86_64,$(subst 32,i686,$(WIN)))-pc-windows-gnu
 TARGET_DIR = ./rust/target
 LIBDIR = $(TARGET_DIR)/$(TARGET)/release
 STATLIB = $(LIBDIR)/lib_mdrb.a
-PKG_LIBS = -L$(LIBDIR) -l_mdrb -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll
+PKG_LIBS = -L$(LIBDIR) -l_mdrb -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
 
-all: C_clean
+all: C_clean $(SHLIB) rust_clean
 
 $(SHLIB): $(STATLIB)
+
+# The static library is only needed for linking. If it is still there
+# afterwards, R CMD check (R >= 4.5) reads its symbols and warns about `abort`,
+# `exit` and `_exit`, which are part of the Rust standard library.
+rust_clean: $(SHLIB)
+	rm -f $(STATLIB)
 
 CARGOTMP = $(CURDIR)/.cargo_tmp
 
