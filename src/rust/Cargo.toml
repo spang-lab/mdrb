@@ -11,7 +11,7 @@ name = "_mdrb"
 crate-type = ["staticlib"]
 
 [dependencies]
-extendr-api = "0.7.1"
+extendr-api = "0.9.0"
 # metabodecon = { path = "./metabodecon", version = "0.1.0", features = ["full"] }
 metabodecon = { git = "https://github.com/SombkeMaximilian/metabodecon-rust", rev = "654b6658ba914a0599c573e92ebb9d5f2f8840ba", features = ["full"] }
 rayon = "1.10.0"

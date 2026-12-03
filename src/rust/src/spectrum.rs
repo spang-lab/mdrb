@@ -1,7 +1,9 @@
 use extendr_api::prelude::*;
+use extendr_api::Result;
 use metabodecon::spectrum;
 use std::collections::HashMap;
 
+#[extendr]
 #[derive(Clone, Debug)]
 pub(crate) struct Spectrum {
     inner: spectrum::Spectrum,
@@ -102,7 +104,7 @@ impl Spectrum {
         result.insert("name", Nullable::from(name).into());
         result.insert("method", Nullable::from(method).into());
 
-        List::from_hashmap(result)
+        List::try_from(result)
     }
 
     pub(crate) fn set_signal_boundaries(&mut self, signal_boundaries: Vec<f64>) {
@@ -126,7 +128,10 @@ impl Spectrum {
     }
 
     pub(crate) fn set_reference_compound(&mut self, reference: List) {
-        let reference = reference.into_hashmap();
+        let reference: HashMap<&str, Robj> = match (&reference).try_into() {
+            Ok(reference) => reference,
+            Err(error) => throw_r_error(error.to_string()),
+        };
         let chemical_shift = reference
             .get("chemical_shift")
             .unwrap_or_else(|| throw_r_error("missing chemical_shift"))
