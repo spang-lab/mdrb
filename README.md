@@ -4,7 +4,7 @@
 
 # mdrb
 
-Provides a high-performance Rust backend for the [metabodecon](https://github.com/spang-lab/metabodecon) package, enabling efficient deconvolution, alignment, and post-processing of 1D NMR spectra. The package wraps optimized Rust functions to improve performance and scalability for large datasets. The recommended way to use *mdrb* is by installing *metabodecon* and setting the backend argument to "rust" when calling its functions. The Rust part of the package is based on the [metabodecon-rust](https://github.com/SombkeMaximilian/metabodecon-rust) crate.
+Provides a high-performance Rust backend for the [metabodeconplus](https://github.com/spang-lab/metabodeconplus) package, enabling efficient deconvolution, alignment, and post-processing of 1D NMR spectra. The package wraps optimized Rust functions to improve performance and scalability for large datasets. The recommended way to use *mdrb* is by installing *metabodeconplus* and setting `use_rust = TRUE` when calling its functions. The Rust part of the package is based on the [metabodecon-rust](https://github.com/SombkeMaximilian/metabodecon-rust) crate.
 
 ⚠️ Attention: this package is experimental and its API is subject to change. When using in scripts and/or packages make sure to check the exact version first.
 
@@ -30,11 +30,11 @@ To install from source:
 
 ## Usage
 
-*mdrb* is primarily intended to be used through the frontend functions provided by the *metabodecon* package. However, if you prefer to use the package directly, you can follow the example below:
+*mdrb* is primarily intended to be used through the frontend functions provided by the *metabodeconplus* package. However, if you prefer to use the package directly, you can follow the example below:
 
 ```R
-spectrum_path <- metabodecon::metabodecon_file("bruker/urine/urine_1")
-r_spectrum <- metabodecon::read_spectrum(spectrum_path)
+spectrum_path <- metabodeconplus::metabodeconplus_file("bruker/urine/urine_1")
+r_spectrum <- metabodeconplus::read_spectrum(spectrum_path)
 
 rust_spectrum <- Spectrum$new(
     chemical_shifts = r_spectrum$cs,
@@ -50,18 +50,18 @@ deconvoluter$set_analytical_fitter(iterations = 5)
 deconvolution <- deconvoluter$deconvolute_spectrum(rust_spectrum)
 
 lorentzians <- deconvolution$lorentzians()
-superposition_vec <- deconvolution$superposition_vec()
+superposition_vec <- deconvolution$superposition_vec(r_spectrum$cs)
 mse <- deconvolution$mse()
 ```
 
 ## Documentation
 
-Since *mdrb* is mostly intended as dependency of *metabodecon* and not for direct usage, documentation for *mdrb* is scarce. However, users interested in deconvolution and alignment of NMR spectra are encouraged to check out the *metabodecon* package, which provides a high-level interface to the Rust backend. *metabodecon's* documentation is available at [spang-lab.github.io/metabodecon](https://spang-lab.github.io/metabodecon/) and includes pages about
+Since *mdrb* is mostly intended as dependency of *metabodeconplus* and not for direct usage, documentation for *mdrb* is scarce. However, users interested in deconvolution and alignment of NMR spectra are encouraged to check out the *metabodeconplus* package, which provides a high-level interface to the Rust backend. *metabodeconplus's* documentation is available at [spang-lab.github.io/metabodeconplus](https://spang-lab.github.io/metabodeconplus/) and includes pages about
 
-- [Getting Started](https://spang-lab.github.io/metabodecon/articles/metabodecon.html)
-- [Contribution Guidelines](https://spang-lab.github.io/metabodecon/articles/Contributing.html)
-- [Function Reference](https://spang-lab.github.io/metabodecon/reference/index.html)
+- [Getting Started](https://spang-lab.github.io/metabodeconplus/articles/Get_Started.html)
+- [Contribution Guidelines](https://spang-lab.github.io/metabodeconplus/articles/Contributing.html)
+- [Function Reference](https://spang-lab.github.io/metabodeconplus/reference/index.html)
 
 ## Contributing
 
-See [CONTRBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTE.md](CONTRIBUTE.md).
