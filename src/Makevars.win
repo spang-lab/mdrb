@@ -27,9 +27,15 @@ LIBDIR = $(TARGET_DIR)/$(TARGET)/release
 STATLIB = $(LIBDIR)/lib_mdrb.a
 PKG_LIBS = -L$(LIBDIR) -l_mdrb -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
 
-all: C_clean
+all: C_clean $(SHLIB) rust_clean
 
 $(SHLIB): $(STATLIB)
+
+# The static library is only needed for linking. If it is still there
+# afterwards, R CMD check (R >= 4.5) reads its symbols and warns about `abort`,
+# `exit` and `_exit`, which are part of the Rust standard library.
+rust_clean: $(SHLIB)
+	rm -f $(STATLIB)
 
 CARGOTMP = $(CURDIR)/.cargo_tmp
 
