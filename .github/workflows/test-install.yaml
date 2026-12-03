@@ -20,9 +20,6 @@ jobs:
           - {os: ubuntu-latest,  r: 'release'}
           - {os: ubuntu-latest,  r: 'oldrel'}
           - {os: ubuntu-latest,  r: '4.2'}
-          # MacOS (should work for all versions)
-          - {os: macos-latest,   r: 'release'}
-          - {os: macos-latest,   r: '4.2'}
           # Windows (should work for 4.2 and greater)
           - {os: windows-latest, r: 'release'}
           - {os: windows-latest, r: '4.2'}

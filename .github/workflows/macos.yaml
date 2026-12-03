@@ -1,0 +1,87 @@
+# The macOS jobs live in a workflow of their own, because GitHub often cannot
+# provide a macOS arm64 runner in time ("The job was not acquired by Runner of
+# type hosted even after multiple attempts"). Such a job is cancelled after 15
+# minutes in the queue and marks its whole workflow as failed. Kept apart, this
+# does not turn the R-CMD-check and Test-Install badges red.
+name: macOS
+permissions: read-all
+on: {
+  push: {branches: [main, master]},
+  pull_request: {branches: [main, master]}
+}
+jobs:
+
+  R-CMD-check:
+    runs-on: macos-latest
+    name: R-CMD-check (${{ matrix.config.r }})
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {r: 'release'}
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+      RUN_SLOW_TESTS: "TRUE"
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pandoc
+        uses: r-lib/actions/setup-pandoc@v2
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.config.r }}
+          http-user-agent: ${{ matrix.config.http-user-agent }}
+          use-public-rspm: true
+
+      - name: Set up R dependencies
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with: { extra-packages: "any::rcmdcheck", needs: "check" }
+
+      - name: Check Rust and Cargo versions
+        run: |
+          rustc --version
+          cargo --version
+
+      - name: Test package
+        uses: r-lib/actions/check-r-package@v2
+        with:
+          error-on: ${{ matrix.config.r == 'devel' && '"error"' || '"warning"' }}
+
+  test-github-install:
+    runs-on: macos-latest
+    name: Test-Install (${{ matrix.config.r }})
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {r: 'release'}
+          - {r: '4.2'}
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+      RUN_SLOW_TESTS: "TRUE"
+
+    steps:
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.config.r }}
+          http-user-agent: ${{ matrix.config.http-user-agent }}
+          use-public-rspm: true
+
+      - name: Install MacOS System Dependencies
+        uses: r-hub/actions/setup-r-sysreqs@v1
+        with: {type: "minimal"}
+
+      - name: Test Installation from Github
+        shell: Rscript {0}
+        run: |
+          install.packages("pak")
+          pak::pkg_install("spang-lab/mdrb")
