@@ -5,6 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Metabodecon Rust Backend • mdrb</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
@@ -12,6 +17,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Metabodecon Rust Backend">
 <meta name="description" content="Provides a high-performance Rust backend for the metabodeconplus package (&lt;https://github.com/spang-lab/metabodeconplus&gt;), enabling efficient deconvolution, alignment, and post-processing of 1-dimensional (1D) nuclear magnetic resonance (NMR) spectra. The package wraps optimized Rust functions to improve performance and scalability for large datasets. The recommended way to use *mdrb* is by installing *metabodeconplus* and setting use_rust = TRUE when calling its functions. The Rust part of the package is based on the metabodecon-rust crate (&lt;https://github.com/SombkeMaximilian/metabodecon-rust&gt;).">
 <meta property="og:description" content="Provides a high-performance Rust backend for the metabodeconplus package (&lt;https://github.com/spang-lab/metabodeconplus&gt;), enabling efficient deconvolution, alignment, and post-processing of 1-dimensional (1D) nuclear magnetic resonance (NMR) spectra. The package wraps optimized Rust functions to improve performance and scalability for large datasets. The recommended way to use *mdrb* is by installing *metabodeconplus* and setting use_rust = TRUE when calling its functions. The Rust part of the package is based on the metabodecon-rust crate (&lt;https://github.com/SombkeMaximilian/metabodecon-rust&gt;).">
+<meta property="og:image" content="https://spang-lab.github.io/mdrb/logo.svg">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -21,7 +27,7 @@
 
     <a class="navbar-brand me-2" href="index.html">mdrb</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.10</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,8 +53,10 @@
 <div class="row">
   <main id="main" class="col-md-9">
 <div class="section level1">
-<div class="page-header"><h1 id="mdrb">mdrb<a class="anchor" aria-label="anchor" href="#mdrb"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.svg" class="logo" alt=""><h1 id="mdrb-">mdrb <a class="anchor" aria-label="anchor" href="#mdrb-"></a>
+</h1>
+</div>
 <p>Provides a high-performance Rust backend for the <a href="https://github.com/spang-lab/metabodeconplus" class="external-link">metabodeconplus</a> package, enabling efficient deconvolution, alignment, and post-processing of 1D NMR spectra. The package wraps optimized Rust functions to improve performance and scalability for large datasets. The recommended way to use <em>mdrb</em> is by installing <em>metabodeconplus</em> and setting <code>use_rust = TRUE</code> when calling its functions. The Rust part of the package is based on the <a href="https://github.com/SombkeMaximilian/metabodecon-rust" class="external-link">metabodecon-rust</a> crate.</p>
 <p>⚠️ Attention: this package is experimental and its API is subject to change. When using in scripts and/or packages make sure to check the exact version first.</p>
 <div class="section level2">

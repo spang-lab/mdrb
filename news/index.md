@@ -1,5 +1,10 @@
 # Changelog
 
+## mdrb 0.0.10
+
+- The package has a logo: the peaks of the `metabodeconplus` logo in
+  rust colors.
+
 ## mdrb 0.0.9
 
 - The documentation now refers to `metabodeconplus`, the successor of
