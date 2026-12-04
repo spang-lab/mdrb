@@ -2,7 +2,7 @@
 [![Test-Install](https://github.com/spang-lab/mdrb/actions/workflows/test-install.yaml/badge.svg)](https://github.com/spang-lab/mdrb/actions/workflows/test-install.yaml)
 [![R-Universe-Version](https://spang-lab.r-universe.dev/mdrb/badges/version)](https://spang-lab.r-universe.dev/mdrb)
 
-# mdrb
+# mdrb <img src="man/figures/logo.svg" alt="" align="right" height="138" />
 
 Provides a high-performance Rust backend for the [metabodeconplus](https://github.com/spang-lab/metabodeconplus) package, enabling efficient deconvolution, alignment, and post-processing of 1D NMR spectra. The package wraps optimized Rust functions to improve performance and scalability for large datasets. The recommended way to use *mdrb* is by installing *metabodeconplus* and setting `use_rust = TRUE` when calling its functions. The Rust part of the package is based on the [metabodecon-rust](https://github.com/SombkeMaximilian/metabodecon-rust) crate.
 
